@@ -1,0 +1,736 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torneos Blood Strike — Arena</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="487d8fac84e8655a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'crimson': '#EF4444',
+        'success': '#22C55E',
+        'light-primary': '#6B38D4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8455EF',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#7F4990',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFB0FF',
+        'light-on-secondary-container': '#723D83',
+        'light-tertiary': '#7B5500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9B6C00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B20',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#DAD9E0',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3FA',
+        'light-surface-container': '#EEEDF4',
+        'light-surface-container-high': '#E9E7EE',
+        'light-surface-container-highest': '#E3E1E9',
+        'light-on-surface': '#1A1B20',
+        'light-surface-variant': '#E8DFF3',
+        'light-on-surface-variant': '#494454',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#CBC3D7',
+        'light-inverse-surface': '#2F3036',
+        'light-inverse-on-surface': '#F1F0F7',
+        'light-inverse-primary': '#D0BCFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#D0BCFF',
+        'dark-on-primary': '#3C0091',
+        'dark-primary-container': '#A078FF',
+        'dark-on-primary-container': '#14003B',
+        'dark-secondary': '#EFB0FF',
+        'dark-on-secondary': '#4C185D',
+        'dark-secondary-container': '#683378',
+        'dark-on-secondary-container': '#E1A2F0',
+        'dark-tertiary': '#FFBA36',
+        'dark-on-tertiary': '#432C00',
+        'dark-tertiary-container': '#BF8600',
+        'dark-on-tertiary-container': '#170D00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121318',
+        'dark-on-background': '#E3E1E9',
+        'dark-surface': '#121318',
+        'dark-surface-dim': '#121318',
+        'dark-surface-bright': '#38393E',
+        'dark-surface-container-lowest': '#0D0E13',
+        'dark-surface-container-low': '#1A1B20',
+        'dark-surface-container': '#1E1F25',
+        'dark-surface-container-high': '#292A2F',
+        'dark-surface-container-highest': '#34343A',
+        'dark-on-surface': '#E3E1E9',
+        'dark-surface-variant': '#494454',
+        'dark-on-surface-variant': '#CBC3D7',
+        'dark-outline': '#958EA0',
+        'dark-outline-variant': '#494454',
+        'dark-inverse-surface': '#E3E1E9',
+        'dark-inverse-on-surface': '#2F3036',
+        'dark-inverse-primary': '#6D3BD7',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Black Ops One"', 'sans-serif'],
+        'headline': ['"Black Ops One"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&amp;family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog::backdrop {
+      background-color: rgba(13, 14, 19, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+ 
+    <!-- Top Tactical Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface-container-lowest/95 border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded bg-dark-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-dark-on-primary-container text-headline-md" aria-hidden="true">sports_esports</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface tracking-wide leading-none">BLOOD ARENA</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Torneos Oficiales</span>
+        </div>
+      </div>
+ 
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Admin: Create Tournament Trigger -->
+        <button id="open-admin-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-sm">Crear</span>
+        </button>
+ 
+        <!-- Participant Auth Modal Trigger -->
+        <button id="open-auth-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-dark-surface-bright">
+          <span class="material-symbols-outlined text-body-md text-dark-tertiary" aria-hidden="true">person</span>
+          <span id="auth-btn-label" data-design-text-token="label-sm">Entrar</span>
+        </button>
+      </div>
+    </header>
+ 
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-xl px-gutter-lg py-gutter-lg">
+ 
+      <!-- Character Hero Banner -->
+      <section class="relative rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuvjz2G2smUx0AjyO3CZza90e3nb78rmQojM4PFVrGWrO2N7wJojCHDiT31AZ6YgRTa1GgjRkWABIcsRMVgGSOCs1MVCDznFsQrUkO8E92uVTIH2RjFkzILi1xqL3fU3KV1b3cIscj57wt9etg8a5FpmwpHhTj4NIbB1oclwRAsgtyK6s3OqfI0X0l37IPDIvPFVugFTKYEcpyOgqRVZFhS1Rw32knUUeh8DPESbtHHNo5AJ4m" alt="Operador táctico cibernético de Blood Strike con rifle de energía violeta" class="w-full h-48 object-cover object-top" data-stitch-original-src="43855e07a056a122===../../images/hero_striker.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/70 to-transparent"></div>
+        <div class="relative -mt-20 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-crimson text-dark-on-primary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">local_fire_department</span>
+              <span data-design-text-token="label-sm">Temporada Activa</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-tertiary tabular-nums">3 Torneos Hoy</span>
+          </div>
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance">
+            TORNEOS BLOOD STRIKE
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+            Inscríbete con tu ID de juego y confirma tu cupo al instante con Tarjeta, PayPal o Binance.
+          </p>
+        </div>
+      </section>
+ 
+      <!-- Filter Bar & Admin Quick Info -->
+      <section class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="Filtrar torneos">
+          <button type="button" data-filter="all" class="filter-tab px-gutter-md py-gutter-sm rounded bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Todos</span>
+          </button>
+          <button type="button" data-filter="Solo" class="filter-tab px-gutter-md py-gutter-sm rounded bg-dark-surface-container text-dark-on-surface-variant font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Solo</span>
+          </button>
+          <button type="button" data-filter="Escuadra" class="filter-tab px-gutter-md py-gutter-sm rounded bg-dark-surface-container text-dark-on-surface-variant font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Escuadra</span>
+          </button>
+        </div>
+ 
+        <span id="tournament-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">3 activos</span>
+      </section>
+ 
+      <!-- Tournaments List -->
+      <section id="tournaments-list" class="flex flex-col gap-gutter-lg" aria-label="Lista de torneos disponibles">
+        <!-- Rendered dynamically by script below -->
+      </section>
+ 
+    </main>
+ 
+    <!-- Footer -->
+    <footer class="px-gutter-lg py-gutter-lg border-t border-dark-outline-variant bg-dark-surface-container-lowest flex items-center justify-between gap-gutter-md">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Blood Arena · Gestión de Torneos</span>
+      <button id="footer-admin-btn" type="button" class="font-label text-label-sm text-dark-primary hover:underline">
+        <span data-design-text-token="label-sm">Panel Admin</span>
+      </button>
+    </footer>
+ 
+  </div>
+ 
+  <!-- MODAL 1: Auth (Registro e Iniciar Sesión) -->
+  <dialog id="auth-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="auth-modal-title" class="w-[calc(100%-32px)] max-w-sm bg-dark-surface-container text-dark-on-surface rounded-lg border border-dark-outline-variant p-gutter-xl m-auto">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="auth-modal-title" data-design-text-token="headline-md" class="font-title text-headline-md text-dark-on-surface">Cuenta de Jugador</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Accede para inscribirte y recibir tu código de sala.</p>
+      </div>
+      <button type="button" data-close-modal="auth-modal" aria-label="Cerrar ventana" class="inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-bright shrink-0">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+ 
+    <!-- Auth Mode Tabs -->
+    <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-dark-surface-container-lowest border border-dark-outline-variant mb-gutter-lg">
+      <button id="tab-login" type="button" class="py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Iniciar sesión</span>
+      </button>
+      <button id="tab-register" type="button" class="py-gutter-sm rounded-sm text-dark-on-surface-variant font-label text-label-lg hover:text-dark-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Registrarse</span>
+      </button>
+    </div>
+ 
+    <form id="auth-form" class="flex flex-col gap-gutter-md">
+      <label id="register-nickname-wrap" hidden class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Nombre en el juego</span>
+        <input id="auth-nickname" type="text" placeholder="Ej. Rakion_Pro" class="w-full px-gutter-md py-gutter-md rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+      </label>
+ 
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Correo electrónico</span>
+        <input id="auth-email" type="email" required placeholder="jugador@arena.gg" class="w-full px-gutter-md py-gutter-md rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+      </label>
+ 
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Contraseña</span>
+        <input id="auth-password" type="password" required placeholder="••••••••" class="w-full px-gutter-md py-gutter-md rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+      </label>
+ 
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" data-close-modal="auth-modal" class="px-gutter-lg py-gutter-md rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button id="auth-submit-btn" type="submit" class="px-gutter-lg py-gutter-md rounded bg-dark-tertiary text-dark-on-tertiary font-label text-label-lg hover:bg-dark-tertiary-container">
+          <span id="auth-submit-label" data-design-text-token="label-lg">Entrar</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+ 
+  <!-- MODAL 2: Inscripción + Modo de Pago Inmediato -->
+  <dialog id="enroll-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="enroll-modal-title" class="w-[calc(100%-32px)] max-w-sm bg-dark-surface-container text-dark-on-surface rounded-lg border border-dark-outline-variant p-gutter-xl m-auto">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Inscripción directa</span>
+        <h2 id="enroll-modal-title" data-design-text-token="headline-md" class="font-title text-headline-md text-dark-on-surface">Operación Noche Carmesí</h2>
+      </div>
+      <button type="button" data-close-modal="enroll-modal" aria-label="Cerrar ventana" class="inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-bright shrink-0">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+ 
+    <!-- Prize & Entry Fee Summary -->
+    <div class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded bg-dark-surface-container-low border border-dark-outline-variant mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Premio</span>
+        <span id="enroll-prize" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-tertiary tabular-nums">$150.00</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Inscripción</span>
+        <span id="enroll-fee" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">$5.00</span>
+      </div>
+    </div>
+ 
+    <form id="enroll-form" class="flex flex-col gap-gutter-lg">
+      <!-- Game ID Input -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Tu ID de juego (Blood Strike)</span>
+        <input id="enroll-game-id" type="text" required placeholder="Ej. 1000482707275216" class="w-full px-gutter-md py-gutter-md rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+      </label>
+ 
+      <!-- Immediate Payment Method Selection -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Modo de pago de inscripción</span>
+ 
+        <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Métodos de pago">
+          <button type="button" data-payment="Tarjeta" class="payment-option w-full p-gutter-md rounded-md bg-dark-surface-container-low border border-dark-primary flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-dark-primary text-headline-md" aria-hidden="true">credit_card</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Tarjeta</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Crédito o débito Visa / Mastercard</span>
+              </div>
+            </div>
+            <span class="payment-check material-symbols-outlined text-dark-primary text-title-md" aria-hidden="true">radio_button_checked</span>
+          </button>
+ 
+          <button type="button" data-payment="PayPal" class="payment-option w-full p-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-dark-on-surface-variant text-headline-md" aria-hidden="true">account_balance_wallet</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">PayPal</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Pago rápido con saldo o tarjeta</span>
+              </div>
+            </div>
+            <span class="payment-check material-symbols-outlined text-dark-on-surface-variant text-title-md" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+ 
+          <button type="button" data-payment="Binance" class="payment-option w-full p-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-dark-tertiary text-headline-md" aria-hidden="true">currency_bitcoin</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Binance Pay</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">USDT instantáneo sin comisión</span>
+              </div>
+            </div>
+            <span class="payment-check material-symbols-outlined text-dark-on-surface-variant text-title-md" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+ 
+        <p id="payment-instruction" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-primary bg-dark-surface-container-lowest px-gutter-md py-gutter-sm rounded-sm border border-dark-outline-variant">
+          Se abrirá el formulario seguro de tarjeta al confirmar.
+        </p>
+      </div>
+ 
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" data-close-modal="enroll-modal" class="px-gutter-lg py-gutter-md rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button id="enroll-submit-btn" type="submit" class="flex-1 px-gutter-lg py-gutter-md rounded bg-dark-tertiary text-dark-on-tertiary font-label text-label-lg hover:bg-dark-tertiary-container">
+          <span id="enroll-submit-label" data-design-text-token="label-lg">Pagar e inscribirme</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+ 
+  <!-- MODAL 3: Panel Admin (Crear Torneo) -->
+  <dialog id="admin-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="admin-modal-title" class="w-[calc(100%-32px)] max-w-sm bg-dark-surface-container text-dark-on-surface rounded-lg border border-dark-outline-variant p-gutter-xl m-auto">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Administrador</span>
+        <h2 id="admin-modal-title" data-design-text-token="headline-md" class="font-title text-headline-md text-dark-on-surface">Crear nuevo torneo</h2>
+      </div>
+      <button type="button" data-close-modal="admin-modal" aria-label="Cerrar ventana" class="inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-bright shrink-0">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+ 
+    <form id="admin-form" class="flex flex-col gap-gutter-md">
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Nombre del torneo</span>
+        <input id="admin-title" type="text" required placeholder="Ej. Copa Marea de Sangre" class="w-full px-gutter-md py-gutter-md rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+      </label>
+ 
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Premio ($ USD)</span>
+          <input id="admin-prize" type="number" min="1" step="0.01" required placeholder="200.00" class="w-full px-gutter-md py-gutter-md rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+        </label>
+ 
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Inscripción ($ USD)</span>
+          <input id="admin-fee" type="number" min="0" step="0.01" required placeholder="5.00" class="w-full px-gutter-md py-gutter-md rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+        </label>
+      </div>
+ 
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Modalidad</span>
+          <select id="admin-mode" class="w-full px-gutter-md py-gutter-md rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+            <option value="Solo">Solo</option>
+            <option value="Escuadra">Escuadra 4v4</option>
+          </select>
+        </label>
+ 
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Cupos</span>
+          <input id="admin-slots" type="number" min="4" max="100" value="48" required class="w-full px-gutter-md py-gutter-md rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+        </label>
+      </div>
+ 
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" data-close-modal="admin-modal" class="px-gutter-lg py-gutter-md rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="flex-1 px-gutter-lg py-gutter-md rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container">
+          <span data-design-text-token="label-lg">Publicar torneo</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+ 
+  <!-- Toast Feedback -->
+  <div id="toast" hidden role="status" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-sm px-gutter-lg py-gutter-md rounded-md bg-dark-surface-container-high border border-success text-dark-on-surface flex items-center gap-gutter-sm z-50">
+    <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface"></span>
+  </div>
+ 
+  <script>
+    (function () {
+      const tournaments = [
+        {
+          id: 't1',
+          title: 'Operación Noche Carmesí',
+          mode: 'Solo',
+          schedule: 'Hoy · 20:00',
+          prize: 150.00,
+          fee: 5.00,
+          filled: 34,
+          slots: 48,
+          enrolled: false
+        },
+        {
+          id: 't2',
+          title: 'Copa Marea de Sangre 4v4',
+          mode: 'Escuadra',
+          schedule: 'Mañana · 19:30',
+          prize: 320.00,
+          fee: 10.00,
+          filled: 14,
+          slots: 24,
+          enrolled: false
+        },
+        {
+          id: 't3',
+          title: 'Desafío Francotirador Maestro',
+          mode: 'Solo',
+          schedule: 'Sáb · 21:00',
+          prize: 90.00,
+          fee: 3.00,
+          filled: 21,
+          slots: 32,
+          enrolled: false
+        }
+      ];
+ 
+      let currentUser = null;
+      let activeFilter = 'all';
+      let selectedTournamentId = null;
+      let selectedPayment = 'Tarjeta';
+      let authMode = 'login';
+      let pendingEnrollAfterAuth = null;
+ 
+      const listEl = document.getElementById('tournaments-list');
+      const countEl = document.getElementById('tournament-count');
+      const authModal = document.getElementById('auth-modal');
+      const enrollModal = document.getElementById('enroll-modal');
+      const adminModal = document.getElementById('admin-modal');
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-message');
+ 
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.hidden = false;
+        setTimeout(() => {
+          toastEl.hidden = true;
+        }, 3500);
+      }
+ 
+      function renderTournaments() {
+        const filtered = activeFilter === 'all'
+          ? tournaments
+          : tournaments.filter(t => t.mode === activeFilter);
+ 
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'activo' : 'activos'}`;
+ 
+        listEl.innerHTML = filtered.map(t => {
+          const isFull = t.filled >= t.slots;
+          const statusLabel = t.enrolled ? 'Inscrito' : (isFull ? 'Lleno' : 'Abierto');
+          const statusClass = t.enrolled
+            ? 'bg-dark-primary text-dark-on-primary'
+            : 'bg-dark-secondary-container text-dark-on-secondary-container';
+ 
+          return `
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-dark-surface-container rounded-lg border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+            >
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface text-balance">${t.title}</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                    ${t.mode} · ${t.schedule} · <span class="font-mono tabular-nums">${t.filled}/${t.slots}</span> cupos
+                  </p>
+                </div>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm shrink-0 ${statusClass}">${statusLabel}</span>
+              </header>
+ 
+              <div class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded bg-dark-surface-container-low border border-dark-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Premio total</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-tertiary tabular-nums">$${t.prize.toFixed(2)}</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Inscripción</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">$${t.fee.toFixed(2)}</span>
+                </div>
+              </div>
+ 
+              <footer>
+                <button
+                  type="button"
+                  data-enroll-id="${t.id}"
+                  ${t.enrolled || isFull ? 'disabled' : ''}
+                  data-component-id="button-primary"
+                  data-component-type="button"
+                  data-component-variant="primary"
+                  class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-dark-tertiary text-dark-on-tertiary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-tertiary-container disabled:opacity-40 disabled:pointer-events-none"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">${t.enrolled ? 'check_circle' : 'bolt'}</span>
+                  <span data-design-text-token="label-lg">${t.enrolled ? 'Cupo confirmado' : 'Inscribirme'}</span>
+                </button>
+              </footer>
+            </article>
+          `;
+        }).join('');
+      }
+ 
+      function openEnrollFor(tournamentId) {
+        if (!currentUser) {
+          pendingEnrollAfterAuth = tournamentId;
+          authModal.showModal();
+          return;
+        }
+        const t = tournaments.find(item => item.id === tournamentId);
+        if (!t) return;
+        selectedTournamentId = tournamentId;
+        document.getElementById('enroll-modal-title').textContent = t.title;
+        document.getElementById('enroll-prize').textContent = `$${t.prize.toFixed(2)}`;
+        document.getElementById('enroll-fee').textContent = `$${t.fee.toFixed(2)}`;
+        document.getElementById('enroll-submit-label').textContent = `Pagar $${t.fee.toFixed(2)} e inscribirme`;
+        enrollModal.showModal();
+      }
+ 
+      // Event Delegation for Tournament Cards
+      listEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-enroll-id]');
+        if (btn) {
+          openEnrollFor(btn.dataset.enrollId);
+        }
+      });
+ 
+      // Filter Tabs
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeFilter = tab.dataset.filter;
+          document.querySelectorAll('.filter-tab').forEach(t => {
+            t.className = 'filter-tab px-gutter-md py-gutter-sm rounded bg-dark-surface-container text-dark-on-surface-variant font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change';
+          });
+          tab.className = 'filter-tab px-gutter-md py-gutter-sm rounded bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm transition-colors duration-state-change';
+          renderTournaments();
+        });
+      });
+ 
+      // Close Modals
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.closeModal).close();
+        });
+      });
+ 
+      // Open Auth & Admin Modals
+      document.getElementById('open-auth-btn').addEventListener('click', () => authModal.showModal());
+      document.getElementById('open-admin-btn').addEventListener('click', () => adminModal.showModal());
+      document.getElementById('footer-admin-btn').addEventListener('click', () => adminModal.showModal());
+ 
+      // Auth Tabs
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const nicknameWrap = document.getElementById('register-nickname-wrap');
+      const authSubmitLabel = document.getElementById('auth-submit-label');
+ 
+      function setAuthMode(mode) {
+        authMode = mode;
+        if (mode === 'login') {
+          tabLogin.className = 'py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change';
+          tabRegister.className = 'py-gutter-sm rounded-sm text-dark-on-surface-variant font-label text-label-lg hover:text-dark-on-surface transition-colors duration-state-change';
+          nicknameWrap.hidden = true;
+          authSubmitLabel.textContent = 'Entrar';
+        } else {
+          tabRegister.className = 'py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change';
+          tabLogin.className = 'py-gutter-sm rounded-sm text-dark-on-surface-variant font-label text-label-lg hover:text-dark-on-surface transition-colors duration-state-change';
+          nicknameWrap.hidden = false;
+          authSubmitLabel.textContent = 'Crear cuenta';
+        }
+      }
+ 
+      tabLogin.addEventListener('click', () => setAuthMode('login'));
+      tabRegister.addEventListener('click', () => setAuthMode('register'));
+ 
+      document.getElementById('auth-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('auth-email').value.trim();
+        const nick = document.getElementById('auth-nickname').value.trim();
+        currentUser = nick || email.split('@')[0] || 'Jugador';
+        document.getElementById('auth-btn-label').textContent = currentUser;
+        authModal.close();
+        showToast(`Sesión iniciada como ${currentUser}`);
+        if (pendingEnrollAfterAuth) {
+          const nextId = pendingEnrollAfterAuth;
+          pendingEnrollAfterAuth = null;
+          openEnrollFor(nextId);
+        }
+      });
+ 
+      // Payment Option Selector
+      const paymentInstructions = {
+        Tarjeta: 'Se abrirá el formulario seguro de tarjeta al confirmar.',
+        PayPal: 'Serás redirigido a PayPal para aprobar el pago al instante.',
+        Binance: 'Se generará tu QR de Binance Pay en USDT sin comisión.'
+      };
+ 
+      document.querySelectorAll('.payment-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          selectedPayment = opt.dataset.payment;
+          document.querySelectorAll('.payment-option').forEach(o => {
+            o.classList.remove('border-dark-primary');
+            o.classList.add('border-dark-outline-variant');
+            const icon = o.querySelector('.payment-check');
+            icon.textContent = 'radio_button_unchecked';
+            icon.classList.remove('text-dark-primary');
+            icon.classList.add('text-dark-on-surface-variant');
+          });
+          opt.classList.remove('border-dark-outline-variant');
+          opt.classList.add('border-dark-primary');
+          const activeIcon = opt.querySelector('.payment-check');
+          activeIcon.textContent = 'radio_button_checked';
+          activeIcon.classList.remove('text-dark-on-surface-variant');
+          activeIcon.classList.add('text-dark-primary');
+          document.getElementById('payment-instruction').textContent = paymentInstructions[selectedPayment];
+        });
+      });
+ 
+      // Enroll Submit
+      document.getElementById('enroll-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const gameId = document.getElementById('enroll-game-id').value.trim();
+        const t = tournaments.find(item => item.id === selectedTournamentId);
+        if (t && gameId) {
+          t.enrolled = true;
+          t.filled = Math.min(t.slots, t.filled + 1);
+          renderTournaments();
+          enrollModal.close();
+          document.getElementById('enroll-game-id').value = '';
+          showToast(`Inscrito con ID ${gameId} vía ${selectedPayment}`);
+        }
+      });
+ 
+      // Admin Create Tournament Submit
+      document.getElementById('admin-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('admin-title').value.trim();
+        const prize = parseFloat(document.getElementById('admin-prize').value) || 0;
+        const fee = parseFloat(document.getElementById('admin-fee').value) || 0;
+        const mode = document.getElementById('admin-mode').value;
+        const slots = parseInt(document.getElementById('admin-slots').value, 10) || 48;
+ 
+        tournaments.unshift({
+          id: 't-' + Date.now(),
+          title,
+          mode,
+          schedule: 'Nuevo · Hoy',
+          prize,
+          fee,
+          filled: 0,
+          slots,
+          enrolled: false
+        });
+ 
+        renderTournaments();
+        adminModal.close();
+        document.getElementById('admin-form').reset();
+        showToast(`Torneo "${title}" publicado`);
+      });
+ 
+      renderTournaments();
+    })();
+  </script>
+ 
+ 
+</body></html>
