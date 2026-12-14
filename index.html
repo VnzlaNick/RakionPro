@@ -1,205 +1,420 @@
-<!DOCTYPE html><html lang="es" class="dark"><head>
+<!doctype html>
+<html lang="es">
+<head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Torneos Blood Strike — Arena</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="487d8fac84e8655a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'crimson': '#EF4444',
-        'success': '#22C55E',
-        'light-primary': '#6B38D4',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#8455EF',
-        'light-on-primary-container': '#FFFBFF',
-        'light-secondary': '#7F4990',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#EFB0FF',
-        'light-on-secondary-container': '#723D83',
-        'light-tertiary': '#7B5500',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#9B6C00',
-        'light-on-tertiary-container': '#FFFBFF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FAF8FF',
-        'light-on-background': '#1A1B20',
-        'light-surface': '#FAF8FF',
-        'light-surface-dim': '#DAD9E0',
-        'light-surface-bright': '#FAF8FF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F4F3FA',
-        'light-surface-container': '#EEEDF4',
-        'light-surface-container-high': '#E9E7EE',
-        'light-surface-container-highest': '#E3E1E9',
-        'light-on-surface': '#1A1B20',
-        'light-surface-variant': '#E8DFF3',
-        'light-on-surface-variant': '#494454',
-        'light-outline': '#7B7486',
-        'light-outline-variant': '#CBC3D7',
-        'light-inverse-surface': '#2F3036',
-        'light-inverse-on-surface': '#F1F0F7',
-        'light-inverse-primary': '#D0BCFF',
-        'light-shadow': '#000000',
-        'light-scrim': '#000000',
-        'dark-primary': '#D0BCFF',
-        'dark-on-primary': '#3C0091',
-        'dark-primary-container': '#A078FF',
-        'dark-on-primary-container': '#14003B',
-        'dark-secondary': '#EFB0FF',
-        'dark-on-secondary': '#4C185D',
-        'dark-secondary-container': '#683378',
-        'dark-on-secondary-container': '#E1A2F0',
-        'dark-tertiary': '#FFBA36',
-        'dark-on-tertiary': '#432C00',
-        'dark-tertiary-container': '#BF8600',
-        'dark-on-tertiary-container': '#170D00',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#121318',
-        'dark-on-background': '#E3E1E9',
-        'dark-surface': '#121318',
-        'dark-surface-dim': '#121318',
-        'dark-surface-bright': '#38393E',
-        'dark-surface-container-lowest': '#0D0E13',
-        'dark-surface-container-low': '#1A1B20',
-        'dark-surface-container': '#1E1F25',
-        'dark-surface-container-high': '#292A2F',
-        'dark-surface-container-highest': '#34343A',
-        'dark-on-surface': '#E3E1E9',
-        'dark-surface-variant': '#494454',
-        'dark-on-surface-variant': '#CBC3D7',
-        'dark-outline': '#958EA0',
-        'dark-outline-variant': '#494454',
-        'dark-inverse-surface': '#E3E1E9',
-        'dark-inverse-on-surface': '#2F3036',
-        'dark-inverse-primary': '#6D3BD7',
-        'dark-shadow': '#000000',
-        'dark-scrim': '#000000',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '12px',
-        'gutter-lg': '16px',
-        'gutter-xl': '24px',
-        'section': '32px',
-        'page-margin': '16px',
-      },
-      fontFamily: {
-        'display': ['"Black Ops One"', 'sans-serif'],
-        'headline': ['"Black Ops One"', 'sans-serif'],
-        'title': ['"Geist"', 'sans-serif'],
-        'body': ['"Geist"', 'sans-serif'],
-        'label': ['"Geist"', 'sans-serif'],
-        'mono': ['"Geist Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '400' }],
-        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
-        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '400' }],
-        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
-        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '100ms',
-        'surface-enter': '200ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&amp;family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torneos Blood Strike — Blood Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Material+Symbols+Outlined" rel="stylesheet">
+
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
+    :root {
+      color-scheme: dark;
+      --bg: #121318;
+      --surface: #1e1f25;
+      --surface-low: #1a1b20;
+      --surface-high: #292a2f;
+      --surface-dark: #0d0e13;
+      --text: #e3e1e9;
+      --muted: #cbc3d7;
+      --outline: #494454;
+      --primary: #d0bcff;
+      --primary-container: #a078ff;
+      --tertiary: #ffba36;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --radius: 12px;
     }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 Geist, sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .45; }
     [hidden] { display: none !important; }
-    dialog::backdrop {
-      background-color: rgba(13, 14, 19, 0.85);
+    .app { width: min(100%, 480px); min-height: 100vh; margin: auto; display: flex; flex-direction: column; }
+    .topbar, .footer { background: var(--surface-dark); border-color: var(--outline); padding: 14px 16px; }
+    .topbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--outline); }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; background: var(--primary-container); color: #14003b; }
+    .brand-name { font: 16px "Black Ops One", sans-serif; letter-spacing: .5px; }
+    .brand-caption { color: var(--primary); font-size: 11px; font-weight: 600; }
+    .actions { display: flex; gap: 8px; }
+    .main { flex: 1; display: flex; flex-direction: column; gap: 22px; padding: 18px 16px; }
+    .hero { position: relative; overflow: hidden; min-height: 230px; border: 1px solid var(--outline); border-radius: var(--radius); background: linear-gradient(145deg, #302050, var(--surface-low) 65%); }
+    .hero-art { position: absolute; inset: 0; background: radial-gradient(ellipse at 75% 10%, #a078ff55, transparent 55%), linear-gradient(0deg, var(--surface-dark), transparent 75%); }
+    .hero-content { position: absolute; inset: auto 16px 16px; }
+    .eyebrow { display: inline-flex; padding: 4px 8px; margin-bottom: 8px; border-radius: 4px; background: var(--danger); color: white; font-size: 11px; font-weight: 700; }
+    h1 { margin: 0 0 8px; font: 28px/1.15 "Black Ops One", sans-serif; }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .filter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .filters { display: flex; gap: 6px; }
+    .filter-tab, .button, .payment-option {
+      border: 1px solid var(--outline);
+      border-radius: 8px;
+      color: var(--text);
+      background: var(--surface);
+    }
+    .filter-tab { padding: 8px 12px; font-size: 12px; font-weight: 600; }
+    .filter-tab.active { border-color: transparent; background: #683378; color: #e1a2f0; }
+    .count, .mono { font-family: "Geist Mono", monospace; font-size: 12px; }
+    .tournaments { display: flex; flex-direction: column; gap: 14px; }
+    .card { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid var(--outline); border-radius: var(--radius); background: var(--surface); }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .card h2 { margin: 0 0 4px; font-size: 16px; line-height: 1.35; }
+    .card-meta { color: var(--muted); font-size: 12px; }
+    .status { flex: none; padding: 4px 8px; border-radius: 4px; background: #683378; color: #e1a2f0; font-size: 11px; font-weight: 700; }
+    .status.pending { background: #473611; color: var(--tertiary); }
+    .status.paid { background: #123d28; color: var(--success); }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface-low); }
+    .stats small { display: block; margin-bottom: 4px; color: var(--muted); }
+    .prize { color: var(--tertiary); font: 600 14px "Geist Mono", monospace; }
+    .fee { font: 600 14px "Geist Mono", monospace; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; font-size: 12px; font-weight: 700; }
+    .button.primary { border-color: transparent; background: var(--primary); color: #3c0091; }
+    .button.secondary { background: var(--surface-high); }
+    .button.gold { border-color: transparent; background: var(--tertiary); color: #432c00; }
+    .button.wide { width: 100%; padding: 12px; font-size: 14px; }
+    .footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--outline); color: var(--muted); font-size: 12px; }
+    .link-button { padding: 4px; border: 0; background: none; color: var(--primary); font-weight: 600; }
+    .material-symbols-outlined { font-size: 20px; vertical-align: middle; }
+    dialog { width: min(calc(100% - 28px), 420px); max-height: 90vh; overflow-y: auto; margin: auto; padding: 20px; border: 1px solid var(--outline); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+    dialog::backdrop { background: #0d0e13dd; }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .modal-head h2 { margin: 0; font-size: 20px; }
+    .modal-head p { margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .close-button { width: 34px; height: 34px; padding: 0; }
+    .form { display: flex; flex-direction: column; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field span, .field-label { font-weight: 600; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--outline); border-radius: 6px; outline: none; background: var(--surface-dark); color: var(--text); }
+    input:focus, select:focus { border-color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; margin-bottom: 16px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface-dark); }
+    .auth-tabs button { padding: 9px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-weight: 600; }
+    .auth-tabs button.active { background: var(--primary); color: #3c0091; }
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface-low); }
+    .payment-list { display: flex; flex-direction: column; gap: 8px; }
+    .payment-option { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; text-align: left; }
+    .payment-option.selected { border-color: var(--primary); }
+    .payment-name { font-weight: 600; }
+    .payment-note { color: var(--muted); font-size: 12px; }
+    .notice { padding: 10px; border: 1px solid var(--outline); border-radius: 6px; color: var(--primary); background: var(--surface-dark); font-size: 12px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .toast { position: fixed; z-index: 5; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(calc(100% - 28px), 420px); padding: 12px 16px; border: 1px solid var(--success); border-radius: 8px; background: var(--surface-high); }
+    @media (max-width: 360px) {
+      .brand-name { font-size: 14px; }
+      .button { padding: 8px; }
+      .filter-tab { padding: 7px 9px; }
     }
   </style>
 </head>
-<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
-  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
- 
-    <!-- Top Tactical Header -->
-    <header class="sticky top-0 z-30 bg-dark-surface-container-lowest/95 border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
-      <div class="flex items-center gap-gutter-sm min-w-0">
-        <div class="w-9 h-9 rounded bg-dark-primary-container flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-dark-on-primary-container text-headline-md" aria-hidden="true">sports_esports</span>
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface tracking-wide leading-none">BLOOD ARENA</span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Torneos Oficiales</span>
+
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon"><span class="material-symbols-outlined">sports_esports</span></div>
+        <div>
+          <div class="brand-name">BLOOD ARENA</div>
+          <div class="brand-caption">Torneos oficiales</div>
         </div>
       </div>
- 
-      <div class="flex items-center gap-gutter-sm shrink-0">
-        <!-- Admin: Create Tournament Trigger -->
-        <button id="open-admin-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container">
-          <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_circle</span>
-          <span data-design-text-token="label-sm">Crear</span>
+      <div class="actions">
+        <button id="open-admin-btn" class="button primary" type="button">
+          <span class="material-symbols-outlined">add_circle</span><span>Crear</span>
         </button>
- 
-        <!-- Participant Auth Modal Trigger -->
-        <button id="open-auth-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-dark-surface-bright">
-          <span class="material-symbols-outlined text-body-md text-dark-tertiary" aria-hidden="true">person</span>
-          <span id="auth-btn-label" data-design-text-token="label-sm">Entrar</span>
+        <button id="open-auth-btn" class="button secondary" type="button">
+          <span class="material-symbols-outlined">person</span><span id="auth-btn-label">Entrar</span>
         </button>
       </div>
     </header>
- 
-    <!-- Main Content -->
-    <main class="flex-1 flex flex-col gap-gutter-xl px-gutter-lg py-gutter-lg">
- 
-      <!-- Character Hero Banner -->
-      <section class="relative rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low">
-        <img src="https://img.wpfc.ml/30d/xq/k9sou0.jpg" alt="Operador táctico cibernético de Blood Strike con rifle de energía violeta" class="w-full h-48 object-cover object-top" data-stitch-original-src="43855e07a056a122===../../images/hero_striker.jpg">
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-art"></div>
+        <div class="hero-content">
+          <span class="eyebrow">Temporada activa</span>
+          <h1>TORNEOS BLOOD STRIKE</h1>
+          <p class="muted">Regístrate con tu ID de juego y reserva tu cupo. Los pagos todavía no están conectados.</p>
+        </div>
+      </section>
+
+      <section class="filter-row">
+        <div class="filters" role="tablist" aria-label="Filtrar torneos">
+          <button class="filter-tab active" type="button" data-filter="all">Todos</button>
+          <button class="filter-tab" type="button" data-filter="Solo">Solo</button>
+          <button class="filter-tab" type="button" data-filter="Escuadra">Escuadra</button>
+        </div>
+        <span id="tournament-count" class="count">Cargando…</span>
+      </section>
+
+      <section id="tournaments-list" class="tournaments" aria-label="Torneos disponibles"></section>
+    </main>
+
+    <footer class="footer">
+      <span>Blood Arena · Gestión de torneos</span>
+      <button id="footer-admin-btn" class="link-button" type="button">Panel Admin</button>
+    </footer>
+  </div>
+
+  <dialog id="auth-modal" aria-labelledby="auth-modal-title">
+    <header class="modal-head">
+      <div>
+        <h2 id="auth-modal-title">Cuenta de jugador</h2>
+        <p>Inicia sesión para inscribirte y reservar tu cupo.</p>
+      </div>
+      <button class="button secondary close-button" type="button" data-close-modal="auth-modal" aria-label="Cerrar">×</button>
+    </header>
+
+    <div class="auth-tabs">
+      <button id="tab-login" class="active" type="button">Iniciar sesión</button>
+      <button id="tab-register" type="button">Registrarse</button>
+    </div>
+
+    <form id="auth-form" class="form">
+      <label id="register-nickname-wrap" class="field" hidden>
+        <span>Nombre en el juego</span>
+        <input id="auth-nickname" type="text" placeholder="Ej. Rakion_Pro" autocomplete="nickname">
+      </label>
+      <label class="field">
+        <span>Correo electrónico</span>
+        <input id="auth-email" type="email" required placeholder="jugador@arena.gg" autocomplete="email">
+      </label>
+      <label class="field">
+        <span>Contraseña</span>
+        <input id="auth-password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="current-password">
+      </label>
+      <footer class="modal-actions">
+        <button class="button secondary" type="button" data-close-modal="auth-modal">Cancelar</button>
+        <button id="auth-submit-btn" class="button gold" type="submit"><span id="auth-submit-label">Entrar</span></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="enroll-modal" aria-labelledby="enroll-modal-title">
+    <header class="modal-head">
+      <div>
+        <span class="brand-caption">Reserva de cupo</span>
+        <h2 id="enroll-modal-title">Torneo</h2>
+      </div>
+      <button class="button secondary close-button" type="button" data-close-modal="enroll-modal" aria-label="Cerrar">×</button>
+    </header>
+
+    <div class="summary">
+      <div><small class="muted">Premio</small><div id="enroll-prize" class="prize">$0.00</div></div>
+      <div><small class="muted">Inscripción</small><div id="enroll-fee" class="fee">$0.00</div></div>
+    </div>
+
+    <form id="enroll-form" class="form">
+      <label class="field">
+        <span>Tu ID de juego (Blood Strike)</span>
+        <input id="enroll-game-id" type="text" required maxlength="80" placeholder="Ej. 1000482707275216">
+      </label>
+
+      <div class="field">
+        <span class="field-label">Método de pago preferido</span>
+        <div class="payment-list" role="radiogroup" aria-label="Métodos de pago">
+          <button class="payment-option selected" type="button" data-payment="Tarjeta" aria-checked="true">
+            <span><span class="payment-name">Tarjeta</span><br><span class="payment-note">Visa / Mastercard</span></span>
+            <span class="payment-check material-symbols-outlined">radio_button_checked</span>
+          </button>
+          <button class="payment-option" type="button" data-payment="PayPal" aria-checked="false">
+            <span><span class="payment-name">PayPal</span><br><span class="payment-note">Preferencia de pago</span></span>
+            <span class="payment-check material-symbols-outlined">radio_button_unchecked</span>
+          </button>
+          <button class="payment-option" type="button" data-payment="Binance" aria-checked="false">
+            <span><span class="payment-name">Binance Pay</span><br><span class="payment-note">Preferencia de pago</span></span>
+            <span class="payment-check material-symbols-outlined">radio_button_unchecked</span>
+          </button>
+        </div>
+        <p id="payment-instruction" class="notice">El cupo quedará reservado y el pago pendiente. No se realizará ningún cobro.</p>
+      </div>
+
+      <footer class="modal-actions">
+        <button class="button secondary" type="button" data-close-modal="enroll-modal">Cancelar</button>
+        <button id="enroll-submit-btn" class="button gold" type="submit">Reservar cupo</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="admin-modal" aria-labelledby="admin-modal-title">
+    <header class="modal-head">
+      <div>
+        <span class="brand-caption">Administrador</span>
+        <h2 id="admin-modal-title">Crear nuevo torneo</h2>
+      </div>
+      <button class="button secondary close-button" type="button" data-close-modal="admin-modal" aria-label="Cerrar">×</button>
+    </header>
+
+    <form id="admin-form" class="form">
+      <label class="field">
+        <span>Nombre del torneo</span>
+        <input id="admin-title" type="text" required maxlength="120" placeholder="Ej. Copa Marea de Sangre">
+      </label>
+      <div class="grid-2">
+        <label class="field">
+          <span>Premio (USD)</span>
+          <input id="admin-prize" type="number" min="0" step="0.01" required placeholder="200.00">
+        </label>
+        <label class="field">
+          <span>Inscripción (USD)</span>
+          <input id="admin-fee" type="number" min="0" step="0.01" required placeholder="5.00">
+        </label>
+      </div>
+      <div class="grid-2">
+        <label class="field">
+          <span>Modalidad</span>
+          <select id="admin-mode">
+            <option value="Solo">Solo</option>
+            <option value="Escuadra">Escuadra 4v4</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Cupos</span>
+          <input id="admin-slots" type="number" min="1" max="1000" value="48" required>
+        </label>
+      </div>
+      <footer class="modal-actions">
+        <button class="button secondary" type="button" data-close-modal="admin-modal">Cancelar</button>
+        <button class="button primary" type="submit">Publicar torneo</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden>
+    <span id="toast-message"></span>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const SUPABASE_URL = 'https://bsrszmwrhqbqqyiqxdsa.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_8uCwJ4FVRq7t1mONM59MlQ_6CBKrY5y';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    let tournaments = [];
+    let currentUser = null;
+    let isAdmin = false;
+    let activeFilter = 'all';
+    let selectedTournamentId = null;
+    let selectedPayment = 'Tarjeta';
+    let authMode = 'login';
+    let pendingEnrollAfterAuth = null;
+    let pendingAdminAfterAuth = false;
+
+    const listEl = document.getElementById('tournaments-list');
+    const countEl = document.getElementById('tournament-count');
+    const authModal = document.getElementById('auth-modal');
+    const enrollModal = document.getElementById('enroll-modal');
+    const adminModal = document.getElementById('admin-modal');
+    const toastEl = document.getElementById('toast');
+    const toastMsgEl = document.getElementById('toast-message');
+
+    function showToast(message) {
+      toastMsgEl.textContent = message;
+      toastEl.hidden = false;
+      setTimeout(() => { toastEl.hidden = true; }, 3500);
+    }
+
+    function escapeHtml(value = '') {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[char]));
+    }
+
+    function updateAuthButton() {
+      const label = document.getElementById('auth-btn-label');
+      label.textContent = currentUser
+        ? (currentUser.user_metadata?.nickname || currentUser.email || 'Salir')
+        : 'Entrar';
+    }
+
+    async function checkAdmin() {
+      if (!currentUser) {
+        isAdmin = false;
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('tournament_admins')
+        .select('user_id')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+
+      isAdmin = !error && Boolean(data);
+    }
+
+    async function loadTournaments() {
+      const { data, error } = await supabase
+        .from('tournaments')
+        .select('id,title,mode,schedule,prize,fee,filled,slots')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        showToast(`No se pudieron cargar los torneos: ${error.message}`);
+        return;
+      }
+
+      tournaments = data || [];
+
+      if (currentUser && tournaments.length) {
+        const { data: enrollments, error: enrollmentError } = await supabase
+          .from('tournament_enrollments')
+          .select('tournament_id,payment_status')
+          .eq('user_id', currentUser.id);
+
+        if (!enrollmentError) {
+          const own = new Map((enrollments || []).map(row => [
+            row.tournament_id, row.payment_status
+          ]));
+          tournaments = tournaments.map(t => ({
+            ...t,
+            paymentStatus: own.get(t.id) || null
+          }));
+        }
+      }
+
+      renderTournaments();
+    }
+
+    function renderTournaments() {
+      const filtered = activeFilter === 'all'
+        ? tournaments
+        : tournaments.filter(t => t.mode === activeFilter);
+
+      countEl.textContent =
+        `${filtered.length} ${filtered.length === 1 ? 'activo' : 'activos'}`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<p class="muted">No hay torneos activos para mostrar.</p>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(t => {
+        const full = t.filled >= t.slots;
+        const enrolled = Boolean(t.paymentStatus);
+        const status = enrolled
+          ? (t.paymentStatus === 'paid' ? 'Inscrito' : 'Pago pendiente')
+          : (full ? 'Lleno' : 'Abierto');
+        const statusClass = t.paymentStatus === 'paid'
+          ? 'paid'
+          : (enrolled ? 'pending' : '');
+
+        return `
+          <article class="card">
+            <header class="card-head">
+              <div>
+                <h2>${escapeHtml(t.title)}</h2>
+                <p class="card-mel-src="43855e07a056a122===../../images/hero_striker.jpg">
         <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/70 to-transparent"></div>
         <div class="relative -mt-20 p-gutter-lg flex flex-col gap-gutter-sm">
           <div class="flex items-center gap-gutter-sm">
