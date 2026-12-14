@@ -1,166 +1,415 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Torneos Blood Strike — Blood Arena</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torneos Blood Strike — Arena</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            crimson: "#EF4444",
+            "dark-primary": "#D0BCFF",
+            "dark-on-primary": "#3C0091",
+            "dark-primary-container": "#A078FF",
+            "dark-on-primary-container": "#14003B",
+            "dark-secondary-container": "#683378",
+            "dark-on-secondary-container": "#E1A2F0",
+            "dark-tertiary": "#FFBA36",
+            "dark-on-tertiary": "#432C00",
+            "dark-surface": "#121318",
+            "dark-surface-container-lowest": "#0D0E13",
+            "dark-surface-container-low": "#1A1B20",
+            "dark-surface-container": "#1E1F25",
+            "dark-surface-container-high": "#292A2F",
+            "dark-surface-bright": "#38393E",
+            "dark-on-surface": "#E3E1E9",
+            "dark-on-surface-variant": "#CBC3D7",
+            "dark-outline-variant": "#494454"
+          },
+          fontFamily: {
+            display: ['"Black Ops One"', "sans-serif"],
+            body: ['"Geist"', "sans-serif"],
+            mono: ['"Geist Mono"', "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Material+Symbols+Outlined" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #121318;
-      --surface: #1e1f25;
-      --surface-low: #1a1b20;
-      --surface-high: #292a2f;
-      --surface-dark: #0d0e13;
-      --text: #e3e1e9;
-      --muted: #cbc3d7;
-      --outline: #494454;
-      --primary: #d0bcff;
-      --primary-container: #a078ff;
-      --tertiary: #ffba36;
-      --success: #22c55e;
-      --danger: #ef4444;
-      --radius: 12px;
-    }
-
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 14px/1.5 Geist, sans-serif;
+    body { min-height: 100vh; }
+    dialog {
+      color: #E3E1E9;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
     }
-    button, input, select { font: inherit; }
-    button { cursor: pointer; }
-    button:disabled { cursor: not-allowed; opacity: .45; }
+    dialog::backdrop { background: rgba(13, 14, 19, .86); }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
     [hidden] { display: none !important; }
-    .app { width: min(100%, 480px); min-height: 100vh; margin: auto; display: flex; flex-direction: column; }
-    .topbar, .footer { background: var(--surface-dark); border-color: var(--outline); padding: 14px 16px; }
-    .topbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--outline); }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; background: var(--primary-container); color: #14003b; }
-    .brand-name { font: 16px "Black Ops One", sans-serif; letter-spacing: .5px; }
-    .brand-caption { color: var(--primary); font-size: 11px; font-weight: 600; }
-    .actions { display: flex; gap: 8px; }
-    .main { flex: 1; display: flex; flex-direction: column; gap: 22px; padding: 18px 16px; }
-    .hero { position: relative; overflow: hidden; min-height: 230px; border: 1px solid var(--outline); border-radius: var(--radius); background: linear-gradient(145deg, #302050, var(--surface-low) 65%); }
-    .hero-art { position: absolute; inset: 0; background: radial-gradient(ellipse at 75% 10%, #a078ff55, transparent 55%), linear-gradient(0deg, var(--surface-dark), transparent 75%); }
-    .hero-content { position: absolute; inset: auto 16px 16px; }
-    .eyebrow { display: inline-flex; padding: 4px 8px; margin-bottom: 8px; border-radius: 4px; background: var(--danger); color: white; font-size: 11px; font-weight: 700; }
-    h1 { margin: 0 0 8px; font: 28px/1.15 "Black Ops One", sans-serif; }
-    p { margin: 0; }
-    .muted { color: var(--muted); }
-    .filter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .filters { display: flex; gap: 6px; }
-    .filter-tab, .button, .payment-option {
-      border: 1px solid var(--outline);
-      border-radius: 8px;
-      color: var(--text);
-      background: var(--surface);
-    }
-    .filter-tab { padding: 8px 12px; font-size: 12px; font-weight: 600; }
-    .filter-tab.active { border-color: transparent; background: #683378; color: #e1a2f0; }
-    .count, .mono { font-family: "Geist Mono", monospace; font-size: 12px; }
-    .tournaments { display: flex; flex-direction: column; gap: 14px; }
-    .card { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid var(--outline); border-radius: var(--radius); background: var(--surface); }
-    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .card h2 { margin: 0 0 4px; font-size: 16px; line-height: 1.35; }
-    .card-meta { color: var(--muted); font-size: 12px; }
-    .status { flex: none; padding: 4px 8px; border-radius: 4px; background: #683378; color: #e1a2f0; font-size: 11px; font-weight: 700; }
-    .status.pending { background: #473611; color: var(--tertiary); }
-    .status.paid { background: #123d28; color: var(--success); }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface-low); }
-    .stats small { display: block; margin-bottom: 4px; color: var(--muted); }
-    .prize { color: var(--tertiary); font: 600 14px "Geist Mono", monospace; }
-    .fee { font: 600 14px "Geist Mono", monospace; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; font-size: 12px; font-weight: 700; }
-    .button.primary { border-color: transparent; background: var(--primary); color: #3c0091; }
-    .button.secondary { background: var(--surface-high); }
-    .button.gold { border-color: transparent; background: var(--tertiary); color: #432c00; }
-    .button.wide { width: 100%; padding: 12px; font-size: 14px; }
-    .footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--outline); color: var(--muted); font-size: 12px; }
-    .link-button { padding: 4px; border: 0; background: none; color: var(--primary); font-weight: 600; }
-    .material-symbols-outlined { font-size: 20px; vertical-align: middle; }
-    dialog { width: min(calc(100% - 28px), 420px); max-height: 90vh; overflow-y: auto; margin: auto; padding: 20px; border: 1px solid var(--outline); border-radius: var(--radius); background: var(--surface); color: var(--text); }
-    dialog::backdrop { background: #0d0e13dd; }
-    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .modal-head h2 { margin: 0; font-size: 20px; }
-    .modal-head p { margin-top: 4px; color: var(--muted); font-size: 12px; }
-    .close-button { width: 34px; height: 34px; padding: 0; }
-    .form { display: flex; flex-direction: column; gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field span, .field-label { font-weight: 600; }
-    input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--outline); border-radius: 6px; outline: none; background: var(--surface-dark); color: var(--text); }
-    input:focus, select:focus { border-color: var(--primary); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; margin-bottom: 16px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface-dark); }
-    .auth-tabs button { padding: 9px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-weight: 600; }
-    .auth-tabs button.active { background: var(--primary); color: #3c0091; }
-    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--outline); border-radius: 8px; background: var(--surface-low); }
-    .payment-list { display: flex; flex-direction: column; gap: 8px; }
-    .payment-option { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; text-align: left; }
-    .payment-option.selected { border-color: var(--primary); }
-    .payment-name { font-weight: 600; }
-    .payment-note { color: var(--muted); font-size: 12px; }
-    .notice { padding: 10px; border: 1px solid var(--outline); border-radius: 6px; color: var(--primary); background: var(--surface-dark); font-size: 12px; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
-    .toast { position: fixed; z-index: 5; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(calc(100% - 28px), 420px); padding: 12px 16px; border: 1px solid var(--success); border-radius: 8px; background: var(--surface-high); }
-    @media (max-width: 360px) {
-      .brand-name { font-size: 14px; }
-      .button { padding: 8px; }
-      .filter-tab { padding: 7px 9px; }
-    }
   </style>
 </head>
 
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-icon"><span class="material-symbols-outlined">sports_esports</span></div>
-        <div>
-          <div class="brand-name">BLOOD ARENA</div>
-          <div class="brand-caption">Torneos oficiales</div>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-dark-surface flex flex-col">
+
+    <header class="sticky top-0 z-30 bg-dark-surface-container-lowest/95 border-b border-dark-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded bg-dark-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-dark-on-primary-container">sports_esports</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-display text-sm tracking-wide leading-none">BLOOD ARENA</span>
+          <span class="text-[11px] text-dark-primary">Torneos Oficiales</span>
         </div>
       </div>
-      <div class="actions">
-        <button id="open-admin-btn" class="button primary" type="button">
-          <span class="material-symbols-outlined">add_circle</span><span>Crear</span>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="open-admin-btn" type="button"
+          class="inline-flex items-center gap-1 px-3 py-2 rounded bg-dark-primary text-dark-on-primary text-xs font-semibold hover:bg-dark-primary-container">
+          <span class="material-symbols-outlined text-base">add_circle</span>
+          Crear
         </button>
-        <button id="open-auth-btn" class="button secondary" type="button">
-          <span class="material-symbols-outlined">person</span><span id="auth-btn-label">Entrar</span>
+        <button id="open-auth-btn" type="button"
+          class="inline-flex items-center gap-1 px-3 py-2 rounded bg-dark-surface-container-high border border-dark-outline-variant text-xs font-semibold hover:bg-dark-surface-bright">
+          <span class="material-symbols-outlined text-base text-dark-tertiary">person</span>
+          <span id="auth-btn-label">Entrar</span>
         </button>
       </div>
     </header>
 
-    <main class="main">
-      <section class="hero">
-        <div class="hero-art"></div>
-        <div class="hero-content">
-          <span class="eyebrow">Temporada activa</span>
-          <h1>TORNEOS BLOOD STRIKE</h1>
-          <p class="muted">Regístrate con tu ID de juego y reserva tu cupo. Los pagos todavía no están conectados.</p>
+    <main class="flex-1 flex flex-col gap-6 px-4 py-4">
+      <section class="relative rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low">
+        <img
+          src="https://lh3.googleusercontent.com/aida/ALJJyrBzBAgPiowpq4hvbQRmQBEiFMN-JS2opmYtRKBVw-lFZk9zEXIDxUeE0OttN_EA5-Br66EIU2rQXKHhE0xXer8jQ6HDU0a9epQWtssd4JnQwAnSo_Q0raLY0uDoWFoJTGkojKXpdHrzjwPmyo1ZM4lBEmK1YomtnddpIkcDBH_plee1WiScW1oWjSta9-bo_mh3Xixf10qUgRGja7NRayx2_88ZayWPHGhm60j9BBCi5QR4HlY5"
+          alt="Operador táctico de Blood Strike"
+          class="w-full h-48 object-cover object-top"
+          onerror="this.style.display='none'">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/70 to-transparent"></div>
+        <div class="relative -mt-20 p-4 flex flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-crimson text-white text-[11px] font-semibold">
+              <span class="material-symbols-outlined text-sm">local_fire_department</span>
+              Temporada Activa
+            </span>
+            <span class="font-mono text-xs text-dark-tertiary">3 Torneos Hoy</span>
+          </div>
+          <h1 class="font-display text-2xl leading-tight">TORNEOS BLOOD STRIKE</h1>
+          <p class="text-xs text-dark-on-surface-variant">
+            Inscríbete con tu ID de juego y revisa los detalles del torneo.
+          </p>
         </div>
       </section>
 
-      <section class="filter-row">
-        <div class="filters" role="tablist" aria-label="Filtrar torneos">
-          <button class="filter-tab active" type="button" data-filter="all">Todos</button>
-          <button class="filter-tab" type="button" data-filter="Solo">Solo</button>
-          <button class="filter-tab" type="button" data-filter="Escuadra">Escuadra</button>
+      <section class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1" role="tablist" aria-label="Filtrar torneos">
+          <button type="button" data-filter="all" class="filter-tab px-3 py-2 rounded bg-dark-secondary-container text-dark-on-secondary-container text-xs font-semibold">Todos</button>
+          <button type="button" data-filter="Solo" class="filter-tab px-3 py-2 rounded bg-dark-surface-container text-dark-on-surface-variant text-xs font-semibold">Solo</button>
+          <button type="button" data-filter="Escuadra" class="filter-tab px-3 py-2 rounded bg-dark-surface-container text-dark-on-surface-variant text-xs font-semibold">Escuadra</button>
         </div>
-        <span id="tournament-count" class="count">Cargando…</span>
+        <span id="tournament-count" class="font-mono text-xs text-dark-on-surface-variant">0 activos</span>
       </section>
 
-      <section id="tournaments-list" class="tournaments" aria-label="Torneos disponibles"></section>
+      <section id="tournaments-list" class="flex flex-col gap-4" aria-label="Lista de torneos disponibles"></section>
+      <p id="empty-state" hidden class="text-center text-sm text-dark-on-surface-variant py-8">
+        No hay torneos para este filtro.
+      </p>
     </main>
 
-    <footer class="footer">
-      <span>Blood Arena · Gestión de torneos</span>
+    <footer class="px-4 py-4 border-t border-dark-outline-variant bg-dark-surface-container-lowest flex items-center justify-between gap-3">
+      <span class="text-xs text-dark-on-surface-variant">Blood Arena · Gestión de Torneos</span>
+      <button id="footer-admin-btn" type="button" class="text-xs font-semibold text-dark-primary hover:underline">Panel Admin</button>
+    </footer>
+  </div>
+
+  <!-- Mensajes de estado -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md hidden rounded-lg border border-dark-outline-variant bg-dark-surface-container-high px-4 py-3 text-sm shadow-xl"></div>
+
+  <!-- Modal de autenticación -->
+  <dialog id="auth-modal" class="w-[calc(100%-32px)] max-w-sm m-auto rounded-lg border border-dark-outline-variant bg-dark-surface-container p-6">
+    <header class="flex items-start justify-between gap-3 mb-5">
+      <div>
+        <h2 class="text-xl font-bold">Cuenta de Jugador</h2>
+        <p class="mt-1 text-xs text-dark-on-surface-variant">Accede para continuar.</p>
+      </div>
+      <button type="button" data-close-modal="auth-modal" aria-label="Cerrar"
+        class="w-9 h-9 rounded bg-dark-surface-container-high border border-dark-outline-variant">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+
+    <div class="grid grid-cols-2 gap-1 p-1 rounded bg-dark-surface-container-lowest border border-dark-outline-variant mb-5">
+      <button id="tab-login" type="button" class="py-2 rounded bg-dark-primary text-dark-on-primary text-sm font-semibold">Iniciar sesión</button>
+      <button id="tab-register" type="button" class="py-2 rounded text-dark-on-surface-variant text-sm font-semibold">Registrarse</button>
+    </div>
+
+    <form id="auth-form" class="flex flex-col gap-3">
+      <label id="register-nickname-wrap" hidden class="flex flex-col gap-1">
+        <span class="text-sm font-semibold">Nombre en el juego</span>
+        <input id="auth-nickname" type="text" maxlength="30" autocomplete="nickname" placeholder="Ej. Rakion_Pro"
+          class="w-full rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-3 text-sm outline-none focus:border-dark-primary">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="text-sm font-semibold">Correo electrónico</span>
+        <input id="auth-email" type="email" required autocomplete="email" placeholder="jugador@arena.gg"
+          class="w-full rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-3 text-sm outline-none focus:border-dark-primary">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="text-sm font-semibold">Contraseña</span>
+        <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres"
+          class="w-full rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-3 text-sm outline-none focus:border-dark-primary">
+      </label>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-close-modal="auth-modal" class="px-4 py-3 rounded bg-dark-surface-container-high text-sm">Cancelar</button>
+        <button id="auth-submit-btn" type="submit" class="px-4 py-3 rounded bg-dark-tertiary text-dark-on-tertiary text-sm font-semibold">
+          <span id="auth-submit-label">Entrar</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal de inscripción: demostración visual, no crea registros ni cobra -->
+  <dialog id="enroll-modal" class="w-[calc(100%-32px)] max-w-sm m-auto rounded-lg border border-dark-outline-variant bg-dark-surface-container p-6">
+    <header class="flex items-start justify-between gap-3 mb-4">
+      <div>
+        <span class="text-xs font-semibold text-dark-primary">Inscripción de demostración</span>
+        <h2 id="enroll-title" class="mt-1 text-xl font-bold">Torneo</h2>
+      </div>
+      <button type="button" data-close-modal="enroll-modal" aria-label="Cerrar"
+        class="w-9 h-9 rounded bg-dark-surface-container-high border border-dark-outline-variant">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+
+    <div class="grid grid-cols-2 gap-3 rounded border border-dark-outline-variant bg-dark-surface-container-low p-3 mb-4">
+      <div>
+        <span class="block text-[11px] text-dark-on-surface-variant">Premio</span>
+        <span id="enroll-prize" class="font-mono text-sm font-semibold text-dark-tertiary"></span>
+      </div>
+      <div>
+        <span class="block text-[11px] text-dark-on-surface-variant">Inscripción</span>
+        <span id="enroll-fee" class="font-mono text-sm font-semibold"></span>
+      </div>
+    </div>
+
+    <form id="enroll-form" class="flex flex-col gap-3">
+      <label class="flex flex-col gap-1">
+        <span class="text-sm font-semibold">ID de jugador</span>
+        <input id="game-id" required maxlength="40" placeholder="Tu ID de Blood Strike"
+          class="w-full rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-3 text-sm outline-none focus:border-dark-primary">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="text-sm font-semibold">Método de pago (solo demostración)</span>
+        <select id="payment-method" class="w-full rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-3 text-sm">
+          <option value="Tarjeta">Tarjeta</option>
+          <option value="PayPal">PayPal</option>
+          <option value="Binance">Binance</option>
+        </select>
+      </label>
+
+      <p class="text-xs text-dark-on-surface-variant">
+        Esta versión no procesa pagos ni guarda la inscripción.
+      </p>
+
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" data-close-modal="enroll-modal" class="px-4 py-3 rounded bg-dark-surface-container-high text-sm">Cancelar</button>
+        <button type="submit" class="px-4 py-3 rounded bg-dark-tertiary text-dark-on-tertiary text-sm font-semibold">Continuar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal de creación local -->
+  <dialog id="admin-modal" class="w-[calc(100%-32px)] max-w-sm m-auto rounded-lg border border-dark-outline-variant bg-dark-surface-container p-6">
+    <header class="flex items-start justify-between gap-3 mb-5">
+      <div>
+        <h2 class="text-xl font-bold">Crear torneo de prueba</h2>
+        <p class="mt-1 text-xs text-dark-on-surface-variant">Se agregará solo a esta sesión del navegador.</p>
+      </div>
+      <button type="button" data-close-modal="admin-modal" aria-label="Cerrar"
+        class="w-9 h-9 rounded bg-dark-surface-container-high border border-dark-outline-variant">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+
+    <form id="admin-form" class="flex flex-col gap-3">
+      <label class="flex flex-col gap-1">
+        <span class="text-sm font-semibold">Nombre</span>
+        <input id="new-name" required maxlength="60" class="w-full rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-3 text-sm">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-sm font-semibold">Modo</span>
+        <select id="new-mode" class="w-full rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-3 text-sm">
+          <option>Solo</option>
+          <option>Escuadra</option>
+        </select>
+      </label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="text-sm font-semibold">Premio</span>
+          <input id="new-prize" required placeholder="$150" maxlength="20" class="w-full rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-3 text-sm">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-sm font-semibold">Cupo</span>
+          <input id="new-capacity" type="number" min="2" max="100" value="20" required class="w-full rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-3 py-3 text-sm">
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-close-modal="admin-modal" class="px-4 py-3 rounded bg-dark-surface-container-high text-sm">Cancelar</button>
+        <button type="submit" class="px-4 py-3 rounded bg-dark-primary text-dark-on-primary text-sm font-semibold">Agregar demo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    // Usa la URL de tu proyecto y su clave publishable/anon.
+    // Nunca pongas una service_role key en código del navegador.
+    const SUPABASE_URL = "https://bsrszmwrhqbqqyiqxdsa.supabase.co";
+    const SUPABASE_PUBLIC_KEY = "sb_publishable_8uCwJ4FVRq7t1mONM59MlQ_6CBKrY5yY";
+
+    const supabaseReady =
+      window.supabase &&
+      SUPABASE_URL.startsWith(https://) &&
+      !SUPABASE_PUBLIC_KEY.startsWith("clave");
+
+    const supabaseClient = supabaseReady
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY)
+      : null;
+
+    const tournaments = [
+      {
+        id: 1,
+        name: "Operación Noche Carmesí",
+        mode: "Solo",
+        prize: "$150.00",
+        fee: "$5.00",
+        slots: 64,
+        enrolled: 42,
+        map: "Sakura Valley",
+        starts: "Hoy · 20:00"
+      },
+      {
+        id: 2,
+        name: "Escuadra: Última Frontera",
+        mode: "Escuadra",
+        prize: "$500.00",
+        fee: "$20.00",
+        slots: 32,
+        enrolled: 18,
+        map: "Iron Dragon",
+        starts: "Hoy · 21:30"
+      },
+      {
+        id: 3,
+        name: "Duelo de Operadores",
+        mode: "Solo",
+        prize: "$75.00",
+        fee: "$3.00",
+        slots: 48,
+        enrolled: 31,
+        map: "Crimson City",
+        starts: "Hoy · 22:00"
+      }
+    ];
+
+    let currentFilter = "all";
+    let selectedTournament = null;
+    let authMode = "login";
+    let toastTimer;
+
+    const list = document.getElementById("tournaments-list");
+    const count = document.getElementById("tournament-count");
+    const emptyState = document.getElementById("empty-state");
+    const authModal = document.getElementById("auth-modal");
+    const enrollModal = document.getElementById("enroll-modal");
+    const adminModal = document.getElementById("admin-modal");
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 4200);
+    }
+
+    function renderTournaments() {
+      const visible = tournaments.filter(t =>
+        currentFilter === "all" || t.mode === currentFilter
+      );
+
+      count.textContent = `${visible.length} activos`;
+      emptyState.hidden = visible.length > 0;
+
+      list.innerHTML = visible.map(t => {
+        const progress = Math.min(100, Math.round((t.enrolled / t.slots) * 100));
+        return `
+          <article class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-low overflow-hidden">
+            <div class="p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-flex rounded-sm bg-dark-secondary-container px-2 py-1 text-[11px] font-semibold text-dark-on-secondary-container">${escapeHtml(t.mode)}</span>
+                  <h2 class="mt-2 text-lg font-bold leading-snug">${escapeHtml(t.name)}</h2>
+                  <p class="mt-1 text-xs text-dark-on-surface-variant">${escapeHtml(t.map)} · ${escapeHtml(t.starts)}</p>
+                </div>
+                <span class="material-symbols-outlined text-dark-tertiary" aria-hidden="true">military_tech</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 mt-4 rounded bg-dark-surface-container p-3">
+                <div>
+                  <span class="block text-[11px] text-dark-on-surface-variant">Premio</span>
+                  <span class="font-mono text-sm font-semibold text-dark-tertiary">${escapeHtml(t.prize)}</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] text-dark-on-surface-variant">Entrada</span>
+                  <span class="font-mono text-sm font-semibold">${escapeHtml(t.fee)}</span>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <div class="flex justify-between text-xs text-dark-on-surface-variant mb-2">
+                  <span>Cupos</span>
+                  <span class="font-mono">${t.enrolled}/${t.slots}</span>
+                </div>
+                <div class="h-2 rounded-full bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full bg-dark-primary-container" style="width:${progress}%"></div>
+                </div>
+              </div>
+
+              <button type="button" data-enroll="${t.id}"
+            s</span>
       <button id="footer-admin-btn" class="link-button" type="button">Panel Admin</button>
     </footer>
   </div>
