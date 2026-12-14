@@ -453,7 +453,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
   const SUPABASE_URL = 'https://bsrszmwrhqbqqyiqxdsa.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_8uCwJ4FVRq7t1mONM59MlQ_6CBKrY5y';
+  const SUPABASE_PUBLISHABLE_KEY = '<TU_SUPABASE_PUBLISHABLE_KEY>';
   const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
   (async function () {
@@ -561,12 +561,107 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       renderTournaments();
     }
 
+    async function loadAdminEnrollments() {
+      const container = document.getElementById('admin-enrollments');
+      if (!container) return;
+
+      if (!isAdmin) {
+        container.textContent = 'Solo los administradores pueden ver las inscripciones.';
+        return;
+      }
+
+      container.innerHTML =
+        '<p class="text-body-sm text-dark-on-surface-variant">Cargando inscripciones…</p>';
+
+      const { data, error } = await supabase
+        .from('tournament_enrollments')
+        .select(`
+          id,
+          tournament_id,
+          game_id,
+          payment_method,
+          payment_status,
+          created_at,
+          tournaments ( title )
+        `)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('No se pudieron cargar las inscripciones:', error);
+        container.textContent = 'No se pudieron cargar las inscripciones.';
+        return;
+      }
+
+      if (!data?.length) {
+        container.textContent = 'Todavía no hay inscripciones.';
+        return;
+      }
+
+      const groups = new Map();
+
+      for (const enrollment of data) {
+        const tournamentId = enrollment.tournament_id;
+
+        if (!groups.has(tournamentId)) {
+          groups.set(tournamentId, {
+            title: enrollment.tournaments?.title || 'Torneo',
+            enrollments: []
+          });
+        }
+
+        groups.get(tournamentId).enrollments.push(enrollment);
+      }
+
+      const paymentStatusLabels = {
+        pending: 'Pendiente',
+        paid: 'Pagado',
+        cancelled: 'Cancelado'
+      };
+
+      container.innerHTML = [...groups.values()].map(group => `
+        <section class="rounded bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-sm">
+          <h4 class="font-label text-label-lg text-dark-on-surface">
+            ${escapeHtml(group.title)}
+            <span class="text-dark-on-surface-variant">(${group.enrollments.length})</span>
+          </h4>
+
+          ${group.enrollments.map(enrollment => {
+            const paymentStatus =
+              paymentStatusLabels[enrollment.payment_status] ||
+              enrollment.payment_status ||
+              'Sin estado';
+
+            const enrolledAt = enrollment.created_at
+              ? new Date(enrollment.created_at).toLocaleString('es-ES')
+              : 'Fecha no disponible';
+
+            return `
+              <article class="rounded bg-dark-surface-container-low p-gutter-sm">
+                <p class="font-body text-body-sm text-dark-on-surface">
+                  ID de juego:
+                  <strong>${escapeHtml(enrollment.game_id)}</strong>
+                </p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">
+                  Pago: ${escapeHtml(enrollment.payment_method)} ·
+                  Estado: ${escapeHtml(paymentStatus)}
+                </p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">
+                  Inscripción: ${escapeHtml(enrolledAt)}
+                </p>
+              </article>
+            `;
+          }).join('')}
+        </section>
+      `).join('');
+    }
+
     function renderTournaments() {
       const filtered = activeFilter === 'all'
         ? tournaments
         : tournaments.filter(tournament => tournament.mode === activeFilter);
 
-      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'activo' : 'activos'}`;
+      countEl.textContent =
+        `${filtered.length} ${filtered.length === 1 ? 'activo' : 'activos'}`;
 
       if (!filtered.length) {
         listEl.innerHTML = `
@@ -849,6 +944,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (error) showToast('No se pudo cerrar la sesión.');
         return;
       }
+
       authModal.showModal();
     });
 
@@ -860,16 +956,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       await refreshAdminStatus();
+
       if (!isAdmin) {
         showToast('Tu cuenta no tiene permisos de administrador.');
         return;
       }
 
       adminModal.showModal();
+      await loadAdminEnrollments();
     }
 
     document.getElementById('open-admin-btn').addEventListener('click', openAdminPanel);
     document.getElementById('footer-admin-btn').addEventListener('click', openAdminPanel);
+
+    document.getElementById('admin-enrollments-reload')
+      .addEventListener('click', loadAdminEnrollments);
 
     const tabLogin = document.getElementById('tab-login');
     const tabRegister = document.getElementById('tab-register');
@@ -946,9 +1047,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
 
     const paymentInstructions = {
+      Zinli: 'Sigue las instrucciones de Zinli para completar el pago.',
       Tarjeta: 'Se abrirá el formulario seguro de tarjeta al confirmar.',
       PayPal: 'Serás redirigido a PayPal para aprobar el pago al instante.',
-      Binance: 'Se generará tu QR de Binance Pay en USDT sin comisión.'
+      Binance: 'Sigue las instrucciones de Binance Pay para completar el pago.'
     };
 
     document.querySelectorAll('.payment-option').forEach(option => {
@@ -974,7 +1076,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         activeIcon.classList.add('text-dark-primary');
 
         document.getElementById('payment-instruction').textContent =
-          paymentInstructions[selectedPayment];
+          paymentInstructions[selectedPayment] ||
+          'Sigue las instrucciones para completar el pago.';
       });
     });
 
@@ -990,12 +1093,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const gameId = document.getElementById('enroll-game-id').value.trim();
       const tournament = tournaments.find(item => item.id === selectedTournamentId);
+
       if (!tournament || !gameId) return;
 
-      // La tabla actual solo permite 'Zinli' y 'PayPal'.
-      // No se convierte Tarjeta/Binance a otro método para evitar guardar datos incorrectos.
-      if (!['Zinli', 'PayPal'].includes(selectedPayment)) {
-        showToast('La base actual solo admite Zinli o PayPal. Este método de pago no se puede guardar.');
+      const allowedPayments = ['Zinli', 'Tarjeta', 'PayPal', 'Binance'];
+      if (!allowedPayments.includes(selectedPayment)) {
+        showToast('Selecciona un método de pago válido.');
         return;
       }
 
@@ -1017,11 +1120,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         enrollModal.close();
         document.getElementById('enroll-game-id').value = '';
         showToast('Inscripción registrada; el pago queda pendiente de confirmación.');
+
         await loadTournaments();
+
+        if (isAdmin && adminModal.open) {
+          await loadAdminEnrollments();
+        }
       } catch (error) {
         console.error('Error al registrar la inscripción:', error);
+
         if (error.code === '42501') {
-          showToast('Supabase bloqueó la inscripción: falta una política RLS de INSERT para esta tabla.');
+          showToast('Supabase bloqueó la inscripción: revisa los permisos y la política RLS de INSERT.');
         } else if (error.code === '23505') {
           showToast('Ya existe una inscripción para este torneo.');
         } else {
@@ -1044,7 +1153,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const prize = Number(document.getElementById('admin-prize').value);
       const fee = Number(document.getElementById('admin-fee').value);
       const mode = document.getElementById('admin-mode').value;
-      const slots = Number.parseInt(document.getElementById('admin-slots').value, 10);
+      const slots = Number.parseInt(
+        document.getElementById('admin-slots').value,
+        10
+      );
 
       try {
         const { error } = await supabase
@@ -1079,18 +1191,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       await loadTournaments();
     }
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription }
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       currentUser = session?.user ?? null;
       setUserLabel();
-      if (!currentUser) isAdmin = false;
 
-      // Evita hacer consultas Supabase dentro del callback de auth.
+      if (!currentUser) {
+        isAdmin = false;
+      }
+
       setTimeout(() => {
         refreshAdminStatus().then(loadTournaments);
       }, 0);
     });
 
-    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabase.auth.getSession();
 
     if (sessionError) {
       console.error('No se pudo recuperar la sesión:', sessionError.message);
